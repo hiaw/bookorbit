@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "bookorbit/bookorbit",
-  "updatedAt": "2026-08-11",
+  "updatedAt": "2026-08-12",
   "lastExactFetch": "2026-07-27",
   "source": "snapshot",
   "points": [
@@ -360,6 +360,10 @@
     {
       "date": "2026-08-11",
       "stars": 2117
+    },
+    {
+      "date": "2026-08-12",
+      "stars": 2139
     }
   ]
 }
