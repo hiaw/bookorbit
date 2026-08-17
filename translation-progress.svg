@@ -24,11 +24,11 @@
   <rect x="142" y="70" width="246" height="6" rx="3" class="bar-bg" />
   <rect x="142" y="70" width="246" height="6" rx="3" class="bar-done" />
   <text x="440" y="78" text-anchor="end" class="pct-label">100%</text>
-  <text x="20" y="103" class="lang-label">🇨🇳  Chinese (S)</text>
+  <text x="20" y="103" class="lang-label">🇪🇸  Spanish</text>
   <rect x="142" y="95" width="246" height="6" rx="3" class="bar-bg" />
-  <rect x="142" y="95" width="239" height="6" rx="3" class="bar-progress" />
-  <text x="440" y="103" text-anchor="end" class="pct-label">97%</text>
-  <text x="20" y="128" class="lang-label">🇪🇸  Spanish</text>
+  <rect x="142" y="95" width="246" height="6" rx="3" class="bar-done" />
+  <text x="440" y="103" text-anchor="end" class="pct-label">100%</text>
+  <text x="20" y="128" class="lang-label">🇨🇳  Chinese (S)</text>
   <rect x="142" y="120" width="246" height="6" rx="3" class="bar-bg" />
   <rect x="142" y="120" width="239" height="6" rx="3" class="bar-progress" />
   <text x="440" y="128" text-anchor="end" class="pct-label">97%</text>
