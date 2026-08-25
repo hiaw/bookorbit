@@ -254,4 +254,67 @@ describe('KoboProxyService', () => {
       expect(url).toBe('https://storeapi.kobo.com/v1/path/with@symbol');
     });
   });
+
+  describe('forwarding x-kobo-userkey and x-kobo-synctoken (#738)', () => {
+    it('forwards the device user key on a borrow request so Kobo can authorize the library lookup', async () => {
+      const service = new KoboProxyService();
+      const upstream = {
+        status: 200,
+        headers: new Headers({ 'content-type': 'application/json' }),
+        arrayBuffer: vi.fn().mockResolvedValue(new TextEncoder().encode('{"success":true}').buffer),
+      };
+      const fetchMock = vi.fn().mockResolvedValue(upstream);
+      vi.stubGlobal('fetch', fetchMock);
+
+      await service.forward(
+        {
+          method: 'POST',
+          url: '/api/v1/kobo/dev/v1/library/borrow',
+          headers: {
+            accept: 'application/json',
+            'content-type': 'application/json',
+            'x-kobo-userkey': 'device-user-key',
+            'x-kobo-deviceid': 'device-id',
+          },
+          body: { BookId: '9780123456789' },
+        } as never,
+        makeReply() as never,
+        'dev',
+      );
+
+      const sentHeaders = fetchMock.mock.calls[0][1].headers as Record<string, string>;
+      expect(sentHeaders['x-kobo-userkey']).toBe('device-user-key');
+      expect(sentHeaders['x-kobo-deviceid']).toBe('device-id');
+    });
+
+    it('forwards the device sync token verbatim when present', async () => {
+      const service = new KoboProxyService();
+      const upstream = {
+        status: 200,
+        headers: new Headers(),
+        arrayBuffer: vi.fn().mockResolvedValue(new ArrayBuffer(0)),
+      };
+      const fetchMock = vi.fn().mockResolvedValue(upstream);
+      vi.stubGlobal('fetch', fetchMock);
+
+      await service.forward(
+        {
+          method: 'GET',
+          url: '/api/v1/kobo/dev/v1/library/sync?Filter=ALL',
+          headers: {
+            authorization: 'Bearer kobo-jwt',
+            'x-kobo-synctoken': 'kobo-cursor-9',
+            'x-kobo-userkey': 'user-secret',
+          },
+        } as never,
+        makeReply() as never,
+        'dev',
+      );
+
+      const sentHeaders = fetchMock.mock.calls[0][1].headers as Record<string, string>;
+      expect(sentHeaders['x-kobo-synctoken']).toBe('kobo-cursor-9');
+      expect(sentHeaders['x-kobo-userkey']).toBe('user-secret');
+      expect(sentHeaders.authorization).toBe('Bearer kobo-jwt');
+    });
+  });
 });

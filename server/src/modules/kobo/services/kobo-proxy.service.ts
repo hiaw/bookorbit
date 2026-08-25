@@ -17,7 +17,9 @@ const FORWARD_HEADERS = [
   'x-kobo-deviceos',
   'x-kobo-deviceosversion',
   'x-kobo-platformid',
+  'x-kobo-synctoken',
   'x-kobo-synctokenversion',
+  'x-kobo-userkey',
 ];
 
 const HOP_BY_HOP_HEADERS = ['transfer-encoding', 'connection', 'content-encoding', 'content-length'];
